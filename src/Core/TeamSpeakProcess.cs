@@ -10,6 +10,7 @@ internal static class TeamSpeakProcess
     public const string StopWatcher = @"Local\Teamspeak6Overlay.StopWatcher";
     public const string WatcherLock = @"Local\Teamspeak6Overlay.Watcher";
     public const string StopHud = @"Local\Teamspeak6Overlay.Stop";
+    public const string ShowPreview = @"Local\Teamspeak6Overlay.Preview";
     public const string ShowSettings = @"Local\Teamspeak6Overlay.Open";
     public const string HudLock = @"Local\Teamspeak6Overlay.App";
 

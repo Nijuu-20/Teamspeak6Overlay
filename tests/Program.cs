@@ -22,6 +22,11 @@ internal static partial class Program
     private static void Main(string[] args)
     {
         if (args is ["--installer-ui", var path]) { SetupUi(path); return; }
+        if (args is ["--game-window"] or ["--game-fullscreen"])
+        {
+            Environment.ExitCode = TestGame.Run(args[0] == "--game-fullscreen");
+            return;
+        }
         if (args is ["--browser-demo"]) { BrowserDemo(); return; }
         RunCore();
         CheckLocalizations();

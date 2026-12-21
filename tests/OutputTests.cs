@@ -99,6 +99,41 @@ internal static partial class Program
         view.Write(4, 0x20007);
         Check(writer.Publish("bad", pid) == RtssState.Unsupported, "skip non-locking versions");
 
+        // A separate v2.21 table contains a full app record with real offsets.
+        const int game = 128, data = 12800;
+        using var gameMap = MemoryMappedFile.CreateNew(name + "-target", data + 2 * stride);
+        using var info = gameMap.CreateViewAccessor();
+        info.Write(0, 0x52545353);
+        info.Write(4, 0x20015);
+        info.Write(8, 12416);
+        info.Write(12, game);
+        info.Write(16, 1);
+        info.Write(20, stride);
+        info.Write(24, data);
+        info.Write(28, 2);
+        info.Write(game, pid);
+        info.Write(game + 316, 1);
+        info.Write(game + 320, 1);
+        info.Write(game + 324, 2);
+        info.Write(game + 9224, 2560);
+        info.Write(game + 9228, 1440);
+        var current = new RtssChannel(name + "-target");
+        Check(current.Publish(0, _ => throw new Exception("Not a game")) == RtssState.Standby &&
+              current.Publish(900, _ => throw new Exception("Not a game")) == RtssState.Standby, "no render for unknown apps");
+        Check(current.Publish(pid, t =>
+        {
+            Check(t == new RtssTarget(2560, 1440, 2, 1, 1, true), "render size, origin, zoom");
+            Check(info.ReadInt32(36) == 0, "do not render under the host lock");
+            return "valid";
+        }) == RtssState.Published, "host dimensions");
+        info.Write(game + 324, -42);
+        info.Write(game + 9228, int.MaxValue);
+        Check(current.Publish(pid, t =>
+        {
+            Check(t.Width == 0 && t.Height == 0 && t.Zoom == 1, "invalid game dimensions rejected");
+            info.Write(game, 0);
+            return "stale";
+        }) == RtssState.Standby && info.ReadByte(data + stride + 256) == 0, "no stale frame after game exit");
         var state = new Snapshot(new(1, 1, "s", "c", 2), [],
             [new(1, "Nova<C=DEAD>", true), new(2, "Idle%TIME%", false)],
             [new("Fox", true, Time)], [new("A", "hey<P=999,1>\r\nend", Time)]);

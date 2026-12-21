@@ -22,15 +22,18 @@ internal static class RtssText
         return result.ToString();
     }
 
-    internal static string Format(Display display, Options p, string channel, bool history, int width, int height)
+    internal static string Format(Display display, Options p, string channel, bool history, int width, int height,
+        int zoom = 1, int originX = 0, int originY = 0)
     {
         var plan = Compose(display, p, channel, history, width, height);
         var result = new StringBuilder();
         foreach (var row in plan.Lines)
         {
             if (result.Length > 0) result.Append('\n');
+            int x = Math.Max(0, row.X / zoom - originX), y = Math.Max(0, row.Y / zoom - originY);
+            int size = Math.Clamp(p.Scale * 2 / zoom, 20, 300);
             result.Append(CultureInfo.InvariantCulture,
-                $"<P={row.X},{row.Y}><S={p.Scale}><C={row.Color}>{row.Text}<C><S>");
+                $"<P={x},{y}><S={size}><C={row.Color}>{row.Text}<C><S>");
         }
         return result.ToString();
     }

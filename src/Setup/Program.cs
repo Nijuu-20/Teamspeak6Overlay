@@ -212,6 +212,7 @@ internal static class Program
     {
         ValidateFolder();
         StopInstalled();
+        RtssFiles.CleanUp(Root);
         Shortcuts.Apply(AppFolder, false, false);
         if (Directory.Exists(AppFolder))
         {

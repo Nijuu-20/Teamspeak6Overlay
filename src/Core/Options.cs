@@ -16,6 +16,7 @@ public sealed record Options
     public bool FullscreenOnly { get; init; }
     public OutputMode Output { get; init; }
     public string Language { get; init; } = "";
+    public bool LaunchRtss { get; init; }
     public bool FineTune { get; init; }
     public int VoiceX { get; init; }
     public int VoiceY { get; init; }

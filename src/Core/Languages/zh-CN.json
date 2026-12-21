@@ -53,7 +53,7 @@
   "ChatHistoryHint": "游戏中最多显示 4 条新消息。按 Ctrl + Shift + F10 回看最近 8 条，再按一次收起。",
   "CurrentRoom": "当前频道",
   "ChatScope": "仅显示所在频道的文字。私聊、全服广播和全局聊天均排除。",
-  "ChatPrivacy": "记录仅保留在内存中。离开频道、断开连接或关闭频道文字时清空。",
+  "ChatPrivacy": "离开频道、断开连接或关闭文字时清空历史。RTSS 模式会临时保存画面。",
   "OpenTs": "打开 TeamSpeak",
   "ChatCount": "最近 {0} / 100 条",
   "ChatOff": "频道文字已关闭",
@@ -136,7 +136,7 @@
   "Desktop": "桌面",
   "DesktopHint": "适合窗口化、无边框全屏和允许桌面合成的游戏。覆盖层不抢焦点，鼠标操作会穿过它。",
   "DesktopReady": "桌面覆盖就绪",
-  "RTSSHint": "适合允许 RTSS 的独占全屏游戏。启动 RivaTuner Statistics Server，打开 OSD，缩放设为 1×。游戏在前台时输出文字。字体和字符支持取决于 RTSS。",
+  "RTSSHint": "独占全屏请运行 RTSS 并启用 OSD。建议使用 Raster 3D 和左上角原点。会在本机临时保存一张透明面板图，隐藏时清除。",
   "BrowserHint": "按 Shift + Tab 打开 Steam 游戏叠加界面，把链接粘贴到浏览器，固定窗口并调整透明度。仅限允许本机页面和固定窗口的游戏。",
   "OutputPrivacy": "游戏内输出受游戏规则限制。RTSS 的共享显示槽可被其他本机程序读取。请勿分享浏览器链接。",
   "RTSSMissing": "未检测到 RTSS，暂用桌面覆盖",
@@ -167,5 +167,8 @@
   "MissingPayload": "安装包不完整，请重新下载或构建。",
   "LinkError": "安装位置包含重定向链接，操作已停止。",
   "CloseApp": "请先退出覆盖层再重试。",
-  "OtherShortcut": "同名快捷方式已被其他程序占用。"
+  "OtherShortcut": "同名快捷方式已被其他程序占用。",
+  "RTSSText": "RTSS 紧凑文字模式，部分字符可能缺失",
+  "LaunchRtss": "随覆盖层启动 RTSS",
+  "LaunchRtssHint": "仅在 RTSS 模式下从默认安装目录启动。退出覆盖层后 RTSS 可继续运行。"
 }

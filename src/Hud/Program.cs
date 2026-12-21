@@ -11,6 +11,7 @@ internal static class Program
         {
             if (ev.ExceptionObject is Exception ex) Diagnostics.Record(ex);
         };
+        if (args is ["--preview"]) return Shortcuts.Signal(TeamSpeakProcess.ShowPreview) ? 0 : 1;
         bool follow = args.Contains("--follow");
         if (args.Contains("--stop"))
         {
@@ -25,6 +26,7 @@ internal static class Program
             return 0;
         }
         if (follow && TeamSpeakProcess.Find() == null) return 0;
+        RtssFiles.CleanUp(Files.Home);
         return new HudApplication(follow).Run();
     }
 }
@@ -46,11 +48,12 @@ internal static class Diagnostics
 internal sealed class HudApplication(bool follow) : Application, ISettingsHost
 {
     private readonly EventWaitHandle stop = new(false, EventResetMode.AutoReset, TeamSpeakProcess.StopHud);
+    private readonly EventWaitHandle preview = new(false, EventResetMode.AutoReset, TeamSpeakProcess.ShowPreview);
     private readonly EventWaitHandle show = new(false, EventResetMode.AutoReset, TeamSpeakProcess.ShowSettings);
     private readonly DispatcherTimer lifetime = new() { Interval = TimeSpan.FromSeconds(2) };
     private readonly DispatcherTimer save = new() { Interval = TimeSpan.FromMilliseconds(250) };
     private readonly RemoteSession session = new(System.Windows.Threading.Dispatcher.CurrentDispatcher);
-    private RegisteredWaitHandle? stopListener, showListener;
+    private RegisteredWaitHandle? stopListener, showListener, previewListener;
     private Forms.NotifyIcon tray = null!;
     private Hotkeys keys = null!;
     private Overlay overlay = null!;
@@ -79,10 +82,12 @@ internal sealed class HudApplication(bool follow) : Application, ISettingsHost
         ShutdownMode = ShutdownMode.OnExplicitShutdown;
         stopListener = ThreadPool.RegisterWaitForSingleObject(stop, (_, _) => Dispatcher.BeginInvoke(ExitApp), null, -1, false);
         showListener = ThreadPool.RegisterWaitForSingleObject(show, (_, _) => Dispatcher.BeginInvoke(ShowSettings), null, -1, false);
+        previewListener = ThreadPool.RegisterWaitForSingleObject(preview, (_, _) => Dispatcher.BeginInvoke(Preview), null, -1, false);
         L.Select(Prefs.Language);
         keys = new();
         keys.Pressed += ShortcutPressed;
         Conflicts = keys.Configure(Prefs.Hotkeys);
+        RtssLauncher.StartIfRequested(Prefs);
         overlay = new();
         overlay.Output.StatusChanged += () => Dispatcher.BeginInvoke(() => Updated?.Invoke());
         tray = MakeTray();
@@ -185,6 +190,7 @@ internal sealed class HudApplication(bool follow) : Application, ISettingsHost
         var before = Prefs;
         var next = value.Normalize();
         if (before == next) return;
+        RtssLauncher.StartIfRequested(next, before);
         Prefs = next;
         if (next.Language != before.Language)
         {
@@ -275,11 +281,14 @@ internal sealed class HudApplication(bool follow) : Application, ISettingsHost
         session.Dispose();
         stopListener?.Unregister(null);
         showListener?.Unregister(null);
+        previewListener?.Unregister(null);
+        preview.Dispose();
         stop.Dispose();
         show.Dispose();
         DisposeTray();
         keys.Dispose();
         overlay.Dispose();
+        RtssFiles.CleanUp(Files.Home);
         base.OnExit(e);
     }
 

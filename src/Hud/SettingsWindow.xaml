@@ -239,6 +239,8 @@
               <TextBlock Name="OutputState" Foreground="#D8D5FF" FontWeight="SemiBold" TextWrapping="Wrap"/>
             </DockPanel>
             <TextBlock Name="OutputHelp" Margin="0,12,0,0" TextWrapping="Wrap" Foreground="#C4C9DA" LineHeight="21"/>
+            <CheckBox Name="LaunchRtssBox" Click="ToggleChanged" Margin="0,13,0,0" Visibility="Collapsed"
+                      Content="{DynamicResource i.LaunchRtss}" ToolTip="{DynamicResource i.LaunchRtssHint}"/>
             <StackPanel Name="BrowserActions" Orientation="Horizontal" Margin="0,15,0,0">
               <Button Name="CopyBrowser" Style="{StaticResource Strong}" Click="CopyLink" Content="{DynamicResource i.CopyLink}"/>
               <Button Margin="10,0,0,0" Click="RotateLink" Content="{DynamicResource i.Rotate}"/>

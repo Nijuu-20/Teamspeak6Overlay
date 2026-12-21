@@ -4,6 +4,7 @@
     <OutputType>Exe</OutputType>
     <ApplicationManifest>../src/Hud/app.manifest</ApplicationManifest>
     <UseWPF>true</UseWPF>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <UseWindowsForms>true</UseWindowsForms>
     <ImplicitUsings>disable</ImplicitUsings>
   </PropertyGroup>

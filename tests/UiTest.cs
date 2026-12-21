@@ -192,10 +192,16 @@ internal static partial class Program
         settings.RtssMode.IsChecked = true;
         LayoutUi();
         Check(host.Prefs.Output == OutputMode.Rtss && settings.BrowserActions.Visibility == Visibility.Collapsed, "RTSS selector");
+        Check(settings.LaunchRtssBox.Visibility == Visibility.Visible && !RtssLauncher.Enabled(host.Prefs),
+            "RTSS launch is opt-in");
         SaveImage(content, "advanced");
+        settings.LaunchRtssBox.IsChecked = true;
+        settings.LaunchRtssBox.RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Primitives.ButtonBase.ClickEvent));
+        Check(RtssLauncher.Enabled(host.Prefs), "RTSS launch selection");
         settings.BrowserMode.IsChecked = true;
         LayoutUi();
         Check(host.Prefs.Output == OutputMode.Browser && settings.BrowserActions.Visibility == Visibility.Visible, "browser selector");
+        Check(!RtssLauncher.Enabled(host.Prefs) && settings.LaunchRtssBox.Visibility == Visibility.Collapsed, "no RTSS startup in Steam");
         SaveImage(content, "steam");
         host.Change(host.Prefs with { FineTune = false });
         settings.Draft.Text = "keep my draft";
@@ -215,6 +221,17 @@ internal static partial class Program
                     "localization on " + code + " " + nav.Name);
                 Inspect(content, code + " " + nav.Name);
                 SaveImage(content, code + "-" + nav.Name);
+                if (nav == settings.AdvancedNav)
+                {
+                    settings.RtssMode.IsChecked = true;
+                    LayoutUi();
+                    Inspect(content, code + " RTSS");
+                    Check(settings.LaunchRtssBox.Content.ToString() == L.T("LaunchRtss") &&
+                        settings.OutputHelp.Text == L.T("RTSSHint"), "RTSS language " + code);
+                    SaveImage(content, code + "-Rtss");
+                    settings.BrowserMode.IsChecked = true;
+                    LayoutUi();
+                }
             }
         }
         settings.LanguageList.SelectedIndex = 0;
@@ -225,6 +242,7 @@ internal static partial class Program
 
         var sample = Demo.Create(Time);
         var display = Display.Select(sample, new Options { Mode = VoiceMode.Everyone }, Time, false);
+        TestRtssFrames(display);
         var render = HudPainter.Compose(display, new(), sample.Current!.Channel, false, new(460, 390));
         using (var frame = JsonDocument.Parse(GameOutput.Encode(render)))
         {

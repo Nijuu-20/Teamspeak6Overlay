@@ -55,6 +55,9 @@ try {
         'docs/modes.png' = 'artifacts/modes.png'
         'docs/everyone.png' = 'artifacts/everyone.png'
         'docs/steam.png' = 'artifacts/steam.png'
+        'docs/rtss.png' = 'artifacts/advanced.png'
+        'docs/fullscreen-everyone.png' = 'docs/fullscreen-everyone.png'
+        'docs/fullscreen-speakers.png' = 'docs/fullscreen-speakers.png'
         'docs/overlay-en.png' = 'artifacts/en-US-HudNav.png'
         'docs/advanced-en.png' = 'artifacts/en-US-AdvancedNav.png'
     }

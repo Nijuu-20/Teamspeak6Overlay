@@ -15,6 +15,7 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="../Core/TeamSpeakProcess.cs" Link="TeamSpeakProcess.cs"/>
+    <Compile Include="../Core/RtssFiles.cs" Link="RtssFiles.cs"/>
     <Compile Include="../Core/Shortcuts.cs" Link="Shortcuts.cs"/>
     <Compile Include="../Core/Localization.cs" Link="Localization.cs"/>
     <EmbeddedResource Include="../Core/Languages/*.json" LogicalName="Lang.%(Filename).json" WithCulture="false"/>

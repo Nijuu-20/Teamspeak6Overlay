@@ -167,6 +167,8 @@ internal partial class SettingsWindow : Window
                     hint.Stop();
                 }
                 shown = p;
+                LaunchRtssBox.IsChecked = p.LaunchRtss;
+                LaunchRtssBox.Visibility = p.Output == OutputMode.Rtss ? Visibility.Visible : Visibility.Collapsed;
                 TuneBox.IsChecked = p.FineTune;
                 Offsets.IsEnabled = p.FineTune;
                 Offsets.Opacity = p.FineTune ? 1 : .45;
@@ -314,6 +316,7 @@ internal partial class SettingsWindow : Window
             ShowMoves = MovesBox.IsChecked == true,
             FullscreenOnly = FullscreenBox.IsChecked == true,
             FineTune = TuneBox.IsChecked == true,
+            LaunchRtss = LaunchRtssBox.IsChecked == true,
             Hotkeys = HotkeysBox.IsChecked == true
         });
     }

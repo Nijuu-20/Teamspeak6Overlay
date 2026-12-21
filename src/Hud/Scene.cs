@@ -1,4 +1,3 @@
-using System.Globalization;
 using System.Windows.Input;
 
 namespace Teamspeak6Overlay;
@@ -90,22 +89,6 @@ public sealed class Scene : FrameworkElement
         var display = Display.Select(state, prefs, now, false);
         (Rect Voice, Rect Chat) Compose(Options p, bool draw)
         {
-            if (Exact && p.Output == OutputMode.Rtss)
-            {
-                var plan = RtssText.Compose(display, p, state.Current!.Channel, false, (int)TargetSize.Width, (int)TargetSize.Height);
-                if (draw)
-                {
-                    var face = new Typeface("Consolas, Microsoft YaHei UI, Segoe UI");
-                    foreach (var row in plan.Lines)
-                    {
-                        var label = new FormattedText(row.Text, CultureInfo.CurrentUICulture, FlowDirection.LeftToRight,
-                            face, 16 * p.Scale / 100d, B("#" + row.Color), 1);
-                        dc.DrawText(label, new Point(row.X, row.Y));
-                    }
-                }
-                static Rect ToRect(Box box) => box.W > 0 && box.H > 0 ? new(box.X, box.Y, box.W, box.H) : Rect.Empty;
-                return (ToRect(plan.Voice), ToRect(plan.Chat));
-            }
             var layout = HudPainter.Compose(display, p, state.Current!.Channel, false, Exact ? TargetSize : size);
             if (draw)
             {

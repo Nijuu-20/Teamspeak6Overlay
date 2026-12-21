@@ -10,8 +10,7 @@ internal sealed class GameOutput : IDisposable
 {
     private readonly RtssChannel rtss = new();
     private BrowserFeed? browser;
-    private string rtssText = "";
-    private System.Drawing.Size gameSize;
+    private RtssFrame? frame;
     private OutputMode mode;
     private string statusKey = "DesktopReady";
     private (int, int) size;
@@ -76,7 +75,8 @@ internal sealed class GameOutput : IDisposable
         if (mode == OutputMode.Rtss)
         {
             rtss.Clear();
-            rtssText = "";
+            frame?.Dispose();
+            frame = null;
         }
         mode = next;
         if (next == OutputMode.Browser) StartBrowser(false);
@@ -86,17 +86,31 @@ internal sealed class GameOutput : IDisposable
     // Return true only when the in-game host has taken over from the desktop.
     public bool Present(Display? display, Options p, string channel, bool history, Surface target, bool changed)
     {
+        RtssFiles.Retry();
         SetMode(p.Output);
         if (mode != OutputMode.Rtss && rtss.PendingClear) rtss.Clear();
         if (mode == OutputMode.Rtss)
         {
-            var viewport = Desktop.ClientSize(target);
-            if (display == null) rtssText = "";
-            else if (changed || viewport != gameSize) rtssText = RtssText.Format(display, p, channel, history, viewport.Width, viewport.Height);
-            gameSize = viewport;
-            var state = rtss.Publish(rtssText, Desktop.ProcessId(target.Foreground));
+            RtssFrame? nextFrame = null;
+            var state = rtss.Publish(Desktop.ProcessId(target.Foreground), host =>
+            {
+                if (display == null) return "";
+                if (host.Width == 0)
+                {
+                    var viewport = Desktop.ClientSize(target);
+                    host = host with { Width = viewport.Width, Height = viewport.Height };
+                }
+                var scene = new RtssScene(p, channel, history, host, L.Current);
+                nextFrame = frame != null && frame.Matches(display, scene) ? frame : new RtssFrame(display, scene);
+                return nextFrame.Tags;
+            });
+            if (state != RtssState.Published && nextFrame != frame) nextFrame?.Dispose();
             if (state == RtssState.Busy) return rtss.PendingClear;
-            StatusIs("RTSS" + state);
+            if (state != RtssState.Published) nextFrame = null;
+            // Keep the previous file valid until its slot has been replaced.
+            if (frame != nextFrame) frame?.Dispose();
+            frame = nextFrame;
+            StatusIs(frame is { IsImage: false } ? "RTSSText" : "RTSS" + state);
             return state == RtssState.Published;
         }
         if (mode != OutputMode.Browser || browser == null) return false;
@@ -141,6 +155,9 @@ internal sealed class GameOutput : IDisposable
     public void Dispose()
     {
         rtss.Clear();
+        frame?.Dispose();
+        frame = null;
+        RtssFiles.Retry();
         browser?.Dispose();
     }
 }

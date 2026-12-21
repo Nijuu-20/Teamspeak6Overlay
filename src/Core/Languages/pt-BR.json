@@ -53,7 +53,7 @@
   "ChatHistoryHint": "Até 4 mensagens novas. Ctrl + Shift + F10 exibe ou oculta as 8 últimas.",
   "CurrentRoom": "Canal atual",
   "ChatScope": "Apenas mensagens do canal. Conversas privadas, globais e avisos do servidor ficam de fora.",
-  "ChatPrivacy": "O histórico fica na memória e é limpo ao sair, desconectar ou desligar o chat.",
+  "ChatPrivacy": "O histórico é apagado ao sair, desconectar ou desativar o chat. O RTSS usa uma imagem temporária.",
   "OpenTs": "Abrir TeamSpeak",
   "ChatCount": "{0} de 100",
   "ChatOff": "Chat desativado",
@@ -136,7 +136,7 @@
   "Desktop": "Desktop",
   "DesktopHint": "Para janela, tela sem bordas e composição da área de trabalho. O jogo mantém o foco e recebe os cliques.",
   "DesktopReady": "Painel de desktop pronto",
-  "RTSSHint": "Para tela exclusiva com RTSS permitido. Abra RivaTuner Statistics Server, ative o OSD e use zoom 1×. O texto aparece com o jogo ativo. Fontes e caracteres dependem do RTSS.",
+  "RTSSHint": "Em tela cheia exclusiva, ative o OSD do RTSS. Use Raster 3D e a origem no canto superior esquerdo. A imagem temporária é apagada ao ocultá-la.",
   "BrowserHint": "Abra o Steam com Shift + Tab, cole o link no navegador, fixe a janela e ajuste a opacidade. É preciso permitir páginas locais e janelas fixadas.",
   "OutputPrivacy": "Respeite as regras do jogo. Outros apps locais podem ler a saída do RTSS. Não compartilhe o link.",
   "RTSSMissing": "RTSS ausente · Desktop ativo",
@@ -167,5 +167,8 @@
   "MissingPayload": "Instalador incompleto. Baixe ou compile novamente.",
   "LinkError": "Instalação interrompida por um caminho redirecionado.",
   "CloseApp": "Feche o painel e tente novamente.",
-  "OtherShortcut": "Outro aplicativo usa este atalho."
+  "OtherShortcut": "Outro aplicativo usa este atalho.",
+  "RTSSText": "Texto do RTSS · caracteres limitados",
+  "LaunchRtss": "Iniciar o RTSS com a sobreposição",
+  "LaunchRtssHint": "Só no modo RTSS, da pasta padrão. O RTSS pode continuar ativo após fechar a sobreposição."
 }

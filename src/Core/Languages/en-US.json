@@ -53,7 +53,7 @@
   "ChatHistoryHint": "See up to 4 new messages. Ctrl + Shift + F10 toggles the last 8.",
   "CurrentRoom": "Current channel",
   "ChatScope": "Only messages in your channel appear. Private, server and global chats are excluded.",
-  "ChatPrivacy": "History stays in memory and clears when you leave, disconnect or turn chat off.",
+  "ChatPrivacy": "History clears on leaving, disconnecting or turning chat off. RTSS uses a temporary image.",
   "OpenTs": "Open TeamSpeak",
   "ChatCount": "{0} of 100",
   "ChatOff": "Chat is off",
@@ -136,7 +136,7 @@
   "Desktop": "Desktop",
   "DesktopHint": "For windowed, borderless and composited games. The overlay lets mouse clicks through and leaves the game focused.",
   "DesktopReady": "Desktop overlay ready",
-  "RTSSHint": "For exclusive games that allow RTSS. Run RivaTuner Statistics Server, enable OSD and use 1× zoom. Text is published while the game is active. Font and character support depend on RTSS.",
+  "RTSSHint": "For exclusive full screen, run RTSS with OSD on. Use Raster 3D and the top-left origin. A temporary panel image is removed when hidden.",
   "BrowserHint": "Open Steam in-game with Shift + Tab, paste the link in its browser, pin the window and adjust opacity. Requires support for local pages and pinning.",
   "OutputPrivacy": "Follow game rules. Other local apps can read the shared RTSS output. Keep your browser link private.",
   "RTSSMissing": "RTSS not found · using Desktop",
@@ -167,5 +167,8 @@
   "MissingPayload": "Incomplete installer. Download or build it again.",
   "LinkError": "Installation stopped because the destination includes a redirected path.",
   "CloseApp": "Quit the overlay and try again.",
-  "OtherShortcut": "Another app owns a shortcut with this name."
+  "OtherShortcut": "Another app owns a shortcut with this name.",
+  "RTSSText": "RTSS text mode · limited character support",
+  "LaunchRtss": "Start RTSS with the overlay",
+  "LaunchRtssHint": "Only in RTSS mode, from the default install folder. RTSS can stay open after you quit the overlay."
 }

@@ -53,7 +53,7 @@
   "ChatHistoryHint": "Bis zu 4 neue Nachrichten. Strg + Umschalt + F10 zeigt die letzten 8 oder blendet sie aus.",
   "CurrentRoom": "Aktueller Kanal",
   "ChatScope": "Nur Nachrichten aus deinem Kanal. Private, Server- und globale Chats bleiben verborgen.",
-  "ChatPrivacy": "Der Verlauf bleibt im Arbeitsspeicher. Kanalwechsel, Trennen oder Abschalten löscht ihn.",
+  "ChatPrivacy": "Verlauf wird beim Verlassen, Trennen oder Abschalten des Chats gelöscht. RTSS nutzt ein temporäres Bild.",
   "OpenTs": "TeamSpeak öffnen",
   "ChatCount": "{0} von 100",
   "ChatOff": "Chat deaktiviert",
@@ -136,7 +136,7 @@
   "Desktop": "Desktop",
   "DesktopHint": "Für Fenster, randloses Vollbild und Desktop-Komposition. Klicks erreichen das Spiel, der Fokus bleibt erhalten.",
   "DesktopReady": "Desktop-Overlay bereit",
-  "RTSSHint": "Für exklusives Vollbild mit RTSS-Freigabe. RivaTuner Statistics Server starten, OSD aktivieren und Zoom auf 1× setzen. Text erscheint bei aktivem Spiel. Schrift und Zeichen hängen von RTSS ab.",
+  "RTSSHint": "Für exklusives Vollbild RTSS mit OSD starten. Raster 3D und Ursprung oben links verwenden. Das temporäre Bild wird beim Ausblenden gelöscht.",
   "BrowserHint": "Mit Umschalt + Tab Steam öffnen, Link im Browser einfügen, Fenster anheften und Deckkraft anpassen. Lokale Seiten und Anheften müssen erlaubt sein.",
   "OutputPrivacy": "Spielregeln beachten. Lokale Apps können die RTSS-Ausgabe lesen. Browserlink geheim halten.",
   "RTSSMissing": "RTSS fehlt · Desktop aktiv",
@@ -167,5 +167,8 @@
   "MissingPayload": "Setup unvollständig. Erneut laden oder erstellen.",
   "LinkError": "Installation wegen Pfadumleitung gestoppt.",
   "CloseApp": "Overlay beenden und erneut versuchen.",
-  "OtherShortcut": "Eine andere App verwendet diese Verknüpfung."
+  "OtherShortcut": "Eine andere App verwendet diese Verknüpfung.",
+  "RTSSText": "RTSS-Textmodus · begrenzter Zeichensatz",
+  "LaunchRtss": "RTSS mit dem Overlay starten",
+  "LaunchRtssHint": "Nur im RTSS-Modus aus dem Standardordner. RTSS kann nach dem Beenden des Overlays weiterlaufen."
 }

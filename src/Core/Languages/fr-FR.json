@@ -53,7 +53,7 @@
   "ChatHistoryHint": "Jusqu’à 4 nouveaux messages. Ctrl + Maj + F10 affiche ou masque les 8 derniers.",
   "CurrentRoom": "Canal actuel",
   "ChatScope": "Seul le chat du canal apparaît. Les messages privés, serveur et globaux sont exclus.",
-  "ChatPrivacy": "L’historique en mémoire s’efface en quittant le canal, en se déconnectant ou en coupant le chat.",
+  "ChatPrivacy": "L’historique s’efface à la sortie, à la déconnexion ou à la désactivation du chat. RTSS utilise une image temporaire.",
   "OpenTs": "Ouvrir TeamSpeak",
   "ChatCount": "{0} sur 100",
   "ChatOff": "Chat désactivé",
@@ -136,7 +136,7 @@
   "Desktop": "Bureau",
   "DesktopHint": "Pour les jeux en fenêtre, sans bordure ou avec composition du bureau. Le jeu garde le focus et reçoit les clics.",
   "DesktopReady": "Affichage du bureau prêt",
-  "RTSSHint": "En plein écran exclusif si RTSS est autorisé. Lancez RivaTuner Statistics Server, activez l’OSD et réglez le zoom sur 1×. Le texte suit le jeu actif. RTSS gère les caractères et la police.",
+  "RTSSHint": "En plein écran exclusif, activez l’OSD de RTSS. Utilisez Raster 3D et l’origine en haut à gauche. L’image temporaire est supprimée au masquage.",
   "BrowserHint": "Ouvrez Steam avec Maj + Tab, collez le lien dans son navigateur, épinglez la fenêtre et réglez l’opacité. Les pages locales et l’épinglage doivent être autorisés.",
   "OutputPrivacy": "Respectez les règles du jeu. Les applications locales peuvent lire la sortie RTSS. Gardez le lien privé.",
   "RTSSMissing": "RTSS introuvable · Bureau actif",
@@ -167,5 +167,8 @@
   "MissingPayload": "Programme incomplet. Téléchargez-le ou compilez-le à nouveau.",
   "LinkError": "Installation interrompue, le chemin est redirigé.",
   "CloseApp": "Fermez l’affichage puis réessayez.",
-  "OtherShortcut": "Ce raccourci appartient à une autre application."
+  "OtherShortcut": "Ce raccourci appartient à une autre application.",
+  "RTSSText": "Texte RTSS · caractères limités",
+  "LaunchRtss": "Démarrer RTSS avec la surcouche",
+  "LaunchRtssHint": "Uniquement en mode RTSS, depuis le dossier par défaut. RTSS peut rester ouvert après la fermeture de la surcouche."
 }

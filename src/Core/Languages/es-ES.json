@@ -53,7 +53,7 @@
   "ChatHistoryHint": "Hasta 4 mensajes nuevos. Ctrl + Mayús + F10 muestra u oculta los 8 últimos.",
   "CurrentRoom": "Canal actual",
   "ChatScope": "Solo mensajes del canal. Se excluyen privados, avisos del servidor y chat global.",
-  "ChatPrivacy": "El historial se guarda en memoria y se borra al salir, desconectar o desactivar el chat.",
+  "ChatPrivacy": "Se borra el historial al salir, desconectar o desactivar el chat. RTSS usa una imagen temporal.",
   "OpenTs": "Abrir TeamSpeak",
   "ChatCount": "{0} de 100",
   "ChatOff": "Chat desactivado",
@@ -136,7 +136,7 @@
   "Desktop": "Escritorio",
   "DesktopHint": "Para juegos en ventana, sin bordes o con composición de escritorio. Los clics y el foco se quedan en el juego.",
   "DesktopReady": "Panel de escritorio listo",
-  "RTSSHint": "Para juegos exclusivos que admiten RTSS. Abre RivaTuner Statistics Server, activa OSD y usa zoom 1×. Se muestra texto con el juego activo. Las fuentes y caracteres dependen de RTSS.",
+  "RTSSHint": "En pantalla completa exclusiva, activa el OSD de RTSS. Usa Raster 3D y el origen superior izquierdo. La imagen temporal se borra al ocultarla.",
   "BrowserHint": "Abre Steam con Mayús + Tab, pega el enlace en su navegador, fija la ventana y ajusta la opacidad. Requiere páginas locales y ventanas fijadas.",
   "OutputPrivacy": "Respeta las reglas del juego. Otras apps locales pueden leer la salida de RTSS. No compartas el enlace.",
   "RTSSMissing": "RTSS no detectado · Escritorio activo",
@@ -167,5 +167,8 @@
   "MissingPayload": "Instalador incompleto. Descárgalo o compílalo de nuevo.",
   "LinkError": "Instalación detenida por una ruta redirigida.",
   "CloseApp": "Cierra el panel e inténtalo de nuevo.",
-  "OtherShortcut": "Otra aplicación usa este acceso directo."
+  "OtherShortcut": "Otra aplicación usa este acceso directo.",
+  "RTSSText": "Texto de RTSS · caracteres limitados",
+  "LaunchRtss": "Iniciar RTSS con la superposición",
+  "LaunchRtssHint": "Solo en modo RTSS, desde la carpeta predeterminada. RTSS puede seguir activo al cerrar la superposición."
 }
