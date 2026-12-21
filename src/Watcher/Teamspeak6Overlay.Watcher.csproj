@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <ApplicationIcon>../Hud/channel.ico</ApplicationIcon>
+    <Description>Starts Teamspeak6Overlay when TeamSpeak opens</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../Core/TeamSpeakProcess.cs" Link="TeamSpeakProcess.cs"/>
+  </ItemGroup>
+</Project>

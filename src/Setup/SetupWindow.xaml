@@ -1,0 +1,46 @@
+<Window x:Class="Teamspeak6Overlay.Setup.SetupWindow" x:ClassModifier="internal"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Teamspeak6Overlay" ResizeMode="CanMinimize"
+        Width="550" Height="392" WindowStartupLocation="CenterScreen" Background="#13151E"
+        FontFamily="Segoe UI Variable Text, Microsoft YaHei UI, Segoe UI" FontSize="13" Foreground="#F4F5FB">
+  <Window.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries><ResourceDictionary Source="Theme.xaml"/></ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </Window.Resources>
+  <Grid Background="#13151E">
+  <Grid Margin="26,20">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="48"/><RowDefinition Height="60"/><RowDefinition Height="76"/>
+      <RowDefinition Height="50"/><RowDefinition Height="*"/>
+    </Grid.RowDefinitions>
+    <Grid><StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+      <Border Background="#7567F2" CornerRadius="10" Width="38" Height="38">
+        <Path Stroke="White" StrokeThickness="2.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+              HorizontalAlignment="Center" VerticalAlignment="Center" Stretch="None"
+              Data="M1,7 V13 M6,4 V16 M11,1 V19 M16,5 V15 M21,8 V12"/>
+      </Border>
+      <TextBlock Text="Teamspeak6Overlay" FontWeight="Bold" FontSize="20" Margin="12,0,10,0"/>
+      <TextBlock Text="2.0.0" Style="{StaticResource Sub}"/>
+    </StackPanel>
+    <ComboBox Name="LanguageList" Width="152" HorizontalAlignment="Right" VerticalAlignment="Center" SelectionChanged="LanguageChanged"
+              ToolTip="{DynamicResource i.Language}" AutomationProperties.Name="{DynamicResource i.Language}"/></Grid>
+    <TextBlock Name="Description" TextWrapping="Wrap" Grid.Row="1" Text="{DynamicResource i.AppDescription}"/>
+    <Border Grid.Row="2" Style="{StaticResource Box}" Padding="14,9">
+      <StackPanel VerticalAlignment="Center">
+        <TextBlock Text="{DynamicResource i.InstallPath}" Style="{StaticResource Sub}"/>
+        <TextBlock Name="Folder" TextTrimming="CharacterEllipsis" Margin="0,5,0,0"/>
+      </StackPanel>
+    </Border>
+    <CheckBox Name="Follow" Grid.Row="3" Content="{DynamicResource i.Follow}" VerticalAlignment="Center" IsChecked="True"/>
+    <Grid Grid.Row="4" VerticalAlignment="Bottom">
+      <Button Name="RemoveButton" HorizontalAlignment="Left" Style="{StaticResource Quiet}" Content="{DynamicResource i.Remove}" Click="Uninstall"/>
+      <StackPanel HorizontalAlignment="Right" Orientation="Horizontal">
+        <Button Content="{DynamicResource i.Close}" IsCancel="True" Click="CloseWindow"/>
+        <Button Name="InstallButton" Margin="9,0,0,0" Style="{StaticResource Strong}" Click="Install" Content="{DynamicResource i.Install}" IsDefault="True"/>
+      </StackPanel>
+    </Grid>
+  </Grid>
+  </Grid>
+</Window>

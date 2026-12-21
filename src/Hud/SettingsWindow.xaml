@@ -1,0 +1,348 @@
+<Window x:Class="Teamspeak6Overlay.SettingsWindow" x:ClassModifier="internal"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:Teamspeak6Overlay"
+        Title="Teamspeak6Overlay"
+        Width="928" Height="652" Background="#13151E" Foreground="#F4F5FB"
+        FontFamily="Segoe UI Variable Text, Microsoft YaHei UI, Segoe UI" FontSize="13"
+        WindowStyle="None" ResizeMode="CanMinimize" WindowStartupLocation="CenterScreen"
+        UseLayoutRounding="True" TextOptions.TextFormattingMode="Display" KeyDown="HandleKey">
+  <WindowChrome.WindowChrome>
+    <WindowChrome CaptionHeight="0" ResizeBorderThickness="0" GlassFrameThickness="0" CornerRadius="12" UseAeroCaptionButtons="False"/>
+  </WindowChrome.WindowChrome>
+  <Window.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries><ResourceDictionary Source="Theme.xaml"/></ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </Window.Resources>
+  <Viewbox Stretch="Uniform">
+  <Grid Width="928" Height="652" Background="#13151E">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="64"/>
+      <RowDefinition Height="*"/>
+      <RowDefinition Height="52"/>
+    </Grid.RowDefinitions>
+
+    <Border Background="#171A25" BorderBrush="#2C303E" BorderThickness="0,0,0,1" MouseLeftButtonDown="MoveWindow">
+      <Grid Margin="26,0,14,0">
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center">
+          <Viewbox Width="32" Height="32">
+            <Canvas Width="64" Height="64">
+              <Path Fill="#7567F2" Data="M15,3 H49 Q62,3 62,16 V42 Q62,55 49,55 H27 L14,63 V55 Q2,54 2,42 V16 Q2,3 15,3 Z"/>
+              <Path Stroke="White" StrokeThickness="5" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                    Data="M14,25 V33 M23,18 V40 M32,13 V45 M41,21 V37 M50,26 V32"/>
+            </Canvas>
+          </Viewbox>
+          <TextBlock Text="Teamspeak6Overlay" Margin="10,0,0,1" FontSize="17" FontWeight="Bold"/>
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center" Height="34">
+          <RadioButton Name="HudNav" Padding="10,6" Content="{DynamicResource i.Hud}" GroupName="Page" Checked="PageChanged"/>
+          <RadioButton Name="ChatNav" Padding="10,6" Content="{DynamicResource i.ChatNav}" GroupName="Page" Margin="4,0" Checked="PageChanged"/>
+          <RadioButton Name="AdvancedNav" Content="{DynamicResource i.Advanced}" GroupName="Page" Padding="10,6" Margin="0,0,4,0" Checked="PageChanged"/>
+          <RadioButton Name="ConnectNav" Padding="10,6" Content="{DynamicResource i.Connect}" GroupName="Page" Checked="PageChanged"/>
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+          <Button Click="OpenConnectPage" Style="{StaticResource Quiet}" Margin="0,0,10,0" ToolTip="{DynamicResource i.LinkTip}">
+            <StackPanel Orientation="Horizontal">
+              <Ellipse Width="7" Height="7" Name="StateDot" Fill="#62E3B8" Margin="0,1,7,0"/>
+              <TextBlock Name="StateText" MaxWidth="125" Text="{DynamicResource i.Ready}" Foreground="#C0CCDB" FontSize="12"/>
+            </StackPanel>
+          </Button>
+          <Button Style="{StaticResource Quiet}" Width="34" Click="MinimizeWindow" ToolTip="{DynamicResource i.Minimize}" AutomationProperties.Name="{DynamicResource i.Minimize}">
+            <Path Data="M0,5 H12" Stroke="#CED3E4" StrokeThickness="1.3"/>
+          </Button>
+          <Button Style="{StaticResource Quiet}" Width="34" Click="CloseWindow" ToolTip="{DynamicResource i.CloseTip}" AutomationProperties.Name="{DynamicResource i.CloseSettings}">
+            <Path Data="M0,0 L11,11 M0,11 L11,0" Stroke="#CED3E4" StrokeThickness="1.35"/>
+          </Button>
+        </StackPanel>
+      </Grid>
+    </Border>
+
+    <Grid Name="HudPage" Grid.Row="1" Margin="28,22,28,22">
+      <Grid.ColumnDefinitions><ColumnDefinition Width="404"/><ColumnDefinition Width="48"/><ColumnDefinition Width="420"/></Grid.ColumnDefinitions>
+      <StackPanel>
+        <Grid Height="32">
+          <TextBlock Text="{DynamicResource i.Voice}" Style="{StaticResource Section}"/>
+          <CheckBox Name="EnabledBox" HorizontalAlignment="Right" Content="{DynamicResource i.Visible}" Click="ToggleChanged"/>
+        </Grid>
+        <UniformGrid Columns="2" Rows="1" Height="82" Margin="0,12,0,2">
+          <RadioButton Name="Speakers" GroupName="Mode" Checked="ModeChanged" Margin="0,0,5,0" Style="{StaticResource Mode}" AutomationProperties.Name="{DynamicResource i.Speakers}">
+            <StackPanel>
+              <StackPanel Orientation="Horizontal" Height="24">
+                <Path Stroke="#B4ACFF" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                      Data="M1,8 V12 M5,4 V16 M9,1 V19 M13,6 V14 M17,8 V12" VerticalAlignment="Center"/>
+                <TextBlock Text="{DynamicResource i.Speakers}" FontWeight="SemiBold" Foreground="#F2F2FE" FontSize="15" Margin="9,0,0,0"/>
+              </StackPanel>
+              <TextBlock Text="{DynamicResource i.SpeakersHint}" Style="{StaticResource Sub}" Margin="0,6,0,0"/>
+            </StackPanel>
+          </RadioButton>
+          <RadioButton Name="Everyone" GroupName="Mode" Checked="ModeChanged" Margin="5,0,0,0" Style="{StaticResource Mode}" AutomationProperties.Name="{DynamicResource i.Everyone}">
+            <StackPanel>
+              <StackPanel Orientation="Horizontal" Height="24">
+                <Path Stroke="#B4ACFF" StrokeThickness="1.6" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                      Data="M7,2 A3.2,3.2 0 1 0 7.1,2 M1,17 V15 Q1,11 7,11 Q13,11 13,15 V17 M13,2 Q19,5 13,9 M16,11 Q20,12 20,17" VerticalAlignment="Center"/>
+                <TextBlock Text="{DynamicResource i.Everyone}" FontWeight="SemiBold" Foreground="#F2F2FE" FontSize="15" Margin="9,0,0,0"/>
+              </StackPanel>
+              <TextBlock Text="{DynamicResource i.EveryoneHint}" Style="{StaticResource Sub}" Margin="0,6,0,0"/>
+            </StackPanel>
+          </RadioButton>
+        </UniformGrid>
+        <DockPanel Height="48" Name="IdleRow">
+            <TextBlock Text="{DynamicResource i.Opacity}" Width="154"/>
+            <TextBlock Name="IdleValue" Style="{StaticResource Value}" DockPanel.Dock="Right"/>
+            <Slider Name="IdleBar" Minimum="15" Maximum="80" TickFrequency="1" SmallChange="1" ValueChanged="SliderChanged" AutomationProperties.Name="{DynamicResource i.Opacity}"/>
+          </DockPanel>
+        <Grid Height="44">
+          <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="48"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+          <CheckBox Name="MovesBox" Content="{DynamicResource i.Moves}" Click="ToggleChanged" ToolTip="{DynamicResource i.MovesTip}"/>
+          <Border Grid.Column="1" Width="1" Height="20" Background="{StaticResource Line}"/>
+          <CheckBox Name="TextBoxToggle" Grid.Column="2" Content="{DynamicResource i.Chat}" Click="ToggleChanged"/>
+        </Grid>
+        <Border Background="{StaticResource Line}" Height="1" Margin="0,13,0,17"/>
+        <TextBlock Text="{DynamicResource i.Layout}" Style="{StaticResource Section}" Height="28" Margin="0,0,0,8"/>
+        <DockPanel Height="50" LastChildFill="True">
+            <TextBlock Text="{DynamicResource i.VoiceCorner}" Width="109"/>
+            <Border CornerRadius="9" Background="#1B1F2B" BorderBrush="#303544" BorderThickness="1" Padding="3" VerticalAlignment="Center">
+              <UniformGrid Rows="1" Columns="4">
+                <RadioButton Name="Voice0" GroupName="Voice" Tag="0" Content="{DynamicResource i.TopLeft}" Checked="CornerChanged" Padding="1,3" FontSize="12"/>
+                <RadioButton Name="Voice1" GroupName="Voice" Tag="1" Content="{DynamicResource i.TopRight}" Checked="CornerChanged" Padding="1,3" FontSize="12"/>
+                <RadioButton Name="Voice2" GroupName="Voice" Tag="2" Content="{DynamicResource i.BottomLeft}" Checked="CornerChanged" Padding="1,3" FontSize="12"/>
+                <RadioButton Name="Voice3" GroupName="Voice" Tag="3" Content="{DynamicResource i.BottomRight}" Checked="CornerChanged" Padding="1,3" FontSize="12"/>
+              </UniformGrid>
+            </Border>
+          </DockPanel>
+        <DockPanel Height="50" LastChildFill="True">
+            <TextBlock Text="{DynamicResource i.ChatCorner}" Width="109"/>
+            <Border CornerRadius="9" Background="#1B1F2B" BorderBrush="#303544" BorderThickness="1" Padding="3" VerticalAlignment="Center">
+              <UniformGrid Rows="1" Columns="4">
+                <RadioButton Name="Chat0" GroupName="Chat" Tag="0" Content="{DynamicResource i.TopLeft}" Checked="CornerChanged" Padding="1,3" FontSize="12"/>
+                <RadioButton Name="Chat1" GroupName="Chat" Tag="1" Content="{DynamicResource i.TopRight}" Checked="CornerChanged" Padding="1,3" FontSize="12"/>
+                <RadioButton Name="Chat2" GroupName="Chat" Tag="2" Content="{DynamicResource i.BottomLeft}" Checked="CornerChanged" Padding="1,3" FontSize="12"/>
+                <RadioButton Name="Chat3" GroupName="Chat" Tag="3" Content="{DynamicResource i.BottomRight}" Checked="CornerChanged" Padding="1,3" FontSize="12"/>
+              </UniformGrid>
+            </Border>
+          </DockPanel>
+        <DockPanel Height="50" Name="ScaleRow">
+            <TextBlock Text="{DynamicResource i.Scale}" Width="109"/>
+            <TextBlock Name="ScaleValue" Style="{StaticResource Value}" DockPanel.Dock="Right"/>
+            <Slider Name="ScaleBar" Minimum="70" Maximum="165" TickFrequency="5" SmallChange="5" ValueChanged="SliderChanged" AutomationProperties.Name="{DynamicResource i.Scale}"/>
+          </DockPanel>
+        <DockPanel Height="50" Name="MarginRow">
+            <TextBlock Text="{DynamicResource i.Margin}" Width="109"/>
+            <TextBlock Name="MarginValue" Style="{StaticResource Value}" DockPanel.Dock="Right"/>
+            <Slider Name="MarginBar" Minimum="0" Maximum="160" TickFrequency="2" SmallChange="2" ValueChanged="SliderChanged" AutomationProperties.Name="{DynamicResource i.Margin}"/>
+          </DockPanel>
+      </StackPanel>
+      <Border Grid.Column="1" Background="{StaticResource Line}" Width="1" Margin="0,5"/>
+      <StackPanel Grid.Column="2">
+        <Grid Height="32">
+          <StackPanel Orientation="Horizontal">
+            <TextBlock Text="{DynamicResource i.Preview}" Style="{StaticResource Section}"/>
+            <TextBlock Text="{DynamicResource i.Sample}" Style="{StaticResource Sub}" Margin="10,1,0,0"/>
+          </StackPanel>
+          <Button Style="{StaticResource Quiet}" HorizontalAlignment="Right" Click="ResetLayout" Foreground="#BCB5FF" Content="{DynamicResource i.ResetLayout}"/>
+        </Grid>
+        <Grid Margin="0,12,0,0" Height="319">
+          <local:Scene x:Name="DemoScene" ClipToBounds="True"/>
+          <Border Name="DisabledBanner" Background="#9C10121C" CornerRadius="13" Visibility="Collapsed">
+            <TextBlock HorizontalAlignment="Center" FontWeight="SemiBold" Text="{DynamicResource i.HiddenBanner}"/>
+          </Border>
+        </Grid>
+        <DockPanel Margin="0,16,0,0" Height="38">
+          <TextBlock Width="80" Text="{DynamicResource i.Monitor}"/>
+          <ComboBox Name="Screens" SelectionChanged="ScreenChanged" AutomationProperties.Name="{DynamicResource i.Monitor}"/>
+        </DockPanel>
+        <Grid Height="54" Margin="0,12,0,0">
+          <CheckBox HorizontalAlignment="Left" Content="{DynamicResource i.Fullscreen}" Name="FullscreenBox" Click="ToggleChanged"
+                    ToolTip="{DynamicResource i.FullscreenTip}"/>
+          <Button Style="{StaticResource Strong}" HorizontalAlignment="Right" Click="PreviewClick" Height="39">
+            <StackPanel Orientation="Horizontal">
+              <Path Stroke="White" StrokeThickness="1.4" StrokeLineJoin="Round" VerticalAlignment="Center"
+                    Data="M1,1 H17 V12 H1 Z M9,12 V16 M5,16 H13"/>
+              <TextBlock Name="PreviewLabel" Margin="9,0,0,0" Text="{DynamicResource i.PreviewBtn}"/>
+            </StackPanel>
+          </Button>
+        </Grid>
+      </StackPanel>
+    </Grid>
+
+    <Grid Name="ChatPage" Grid.Row="1" Margin="28,24" Visibility="Collapsed">
+      <Grid.ColumnDefinitions><ColumnDefinition Width="532"/><ColumnDefinition Width="26"/><ColumnDefinition Width="314"/></Grid.ColumnDefinitions>
+      <Grid>
+        <Grid.RowDefinitions><RowDefinition Height="40"/><RowDefinition/><RowDefinition Height="84"/></Grid.RowDefinitions>
+        <DockPanel>
+          <TextBlock Style="{StaticResource Section}" Foreground="#ADA4FF" Text="#  "/>
+          <TextBlock Style="{StaticResource Section}" Name="RoomName" MaxWidth="310" TextTrimming="CharacterEllipsis"/>
+          <TextBlock Style="{StaticResource Sub}" HorizontalAlignment="Right" Name="ChatCount"/>
+        </DockPanel>
+        <Border Grid.Row="1" Style="{StaticResource Box}" Padding="6,8" Margin="0,10,0,0">
+          <Grid>
+            <ScrollViewer Name="MessagesScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" PanningMode="VerticalOnly">
+              <StackPanel Name="MessageItems" Margin="10,3,12,4"/>
+            </ScrollViewer>
+            <StackPanel Name="ChatEmpty" VerticalAlignment="Center" HorizontalAlignment="Center">
+              <Path Stroke="#8780CA" StrokeThickness="2" StrokeLineJoin="Round" HorizontalAlignment="Center"
+                    Data="M5,2 H34 Q38,2 38,6 V24 Q38,28 34,28 H17 L8,35 V28 H5 Q1,28 1,24 V6 Q1,2 5,2 Z M10,12 H28 M10,19 H23"/>
+              <TextBlock Name="ChatEmptyTitle" Text="{DynamicResource i.Empty}" FontSize="15" HorizontalAlignment="Center" Margin="0,16,0,6"/>
+              <TextBlock Name="ChatEmptyBody" Style="{StaticResource Sub}" Text="{DynamicResource i.EmptyHint}" HorizontalAlignment="Center"/>
+            </StackPanel>
+          </Grid>
+        </Border>
+        <StackPanel Grid.Row="2" Margin="0,13,0,0">
+          <DockPanel>
+            <Button DockPanel.Dock="Right" Margin="10,0,0,0" Name="CopyDraftButton" Content="{DynamicResource i.DraftBtn}" Click="CopyDraft" Style="{StaticResource Strong}"/>
+            <TextBox Name="Draft" MaxLength="1024" ToolTip="{DynamicResource i.DraftHint}" AutomationProperties.Name="{DynamicResource i.Draft}"/>
+          </DockPanel>
+          <TextBlock Name="DraftHint" Text="{DynamicResource i.DraftHint}" Style="{StaticResource Sub}" Margin="0,8,0,0"/>
+        </StackPanel>
+      </Grid>
+      <StackPanel Grid.Column="2">
+        <TextBlock Text="{DynamicResource i.ChatOptions}" Style="{StaticResource Section}" Height="40"/>
+        <Border Style="{StaticResource Box}" Margin="0,10,0,16">
+          <StackPanel>
+            <CheckBox Name="ChatPageToggle" Content="{DynamicResource i.ChatEnabled}" Click="ToggleChanged"/>
+            <Border Height="1" Background="{StaticResource Line}" Margin="0,14,0,8"/>
+            <DockPanel Height="44" Name="SecondsRow">
+            <TextBlock Text="{DynamicResource i.Duration}" Width="85"/>
+            <TextBlock Name="SecondsValue" Style="{StaticResource Value}" DockPanel.Dock="Right"/>
+            <Slider Name="SecondsBar" Minimum="4" Maximum="60" TickFrequency="1" SmallChange="1" ValueChanged="SliderChanged" AutomationProperties.Name="{DynamicResource i.Duration}"/>
+          </DockPanel>
+            <TextBlock Style="{StaticResource Sub}" Text="{DynamicResource i.ChatHistoryHint}" TextWrapping="Wrap" LineHeight="21" Margin="0,8,0,0"/>
+          </StackPanel>
+        </Border>
+        <Border Style="{StaticResource Box}">
+          <StackPanel>
+            <TextBlock Text="{DynamicResource i.CurrentRoom}" FontSize="14" FontWeight="SemiBold"/>
+            <TextBlock Style="{StaticResource Sub}" Text="{DynamicResource i.ChatScope}" TextWrapping="Wrap" LineHeight="21" Margin="0,9,0,0"/>
+            <TextBlock Style="{StaticResource Sub}" Text="{DynamicResource i.ChatPrivacy}" TextWrapping="Wrap" LineHeight="21" Margin="0,10,0,0"/>
+            <Button Content="{DynamicResource i.OpenTs}" Click="LaunchClient" Margin="0,15,0,0"/>
+          </StackPanel>
+        </Border>
+      </StackPanel>
+    </Grid>
+
+    <Grid Name="AdvancedPage" Grid.Row="1" Margin="28,22" Visibility="Collapsed">
+      <Grid.ColumnDefinitions><ColumnDefinition Width="404"/><ColumnDefinition Width="48"/><ColumnDefinition Width="420"/></Grid.ColumnDefinitions>
+      <StackPanel>
+        <TextBlock Style="{StaticResource Section}" Height="32" Text="{DynamicResource i.GameMode}"/>
+        <Border CornerRadius="9" Background="#1B1F2B" BorderBrush="#303544" BorderThickness="1" Padding="3" Margin="0,12,0,14">
+          <UniformGrid Columns="3" Height="36">
+            <RadioButton Name="DesktopMode" GroupName="Output" Content="{DynamicResource i.Desktop}" Padding="2,4" Checked="OutputChanged"/>
+            <RadioButton Name="RtssMode" GroupName="Output" Content="RTSS" Checked="OutputChanged"/>
+            <RadioButton Name="BrowserMode" GroupName="Output" Content="Steam" Checked="OutputChanged"/>
+          </UniformGrid>
+        </Border>
+        <Border Style="{StaticResource Box}">
+          <StackPanel>
+            <DockPanel>
+              <Ellipse Fill="#9E97FF" Width="7" Height="7" Margin="0,0,9,0"/>
+              <TextBlock Name="OutputState" Foreground="#D8D5FF" FontWeight="SemiBold" TextWrapping="Wrap"/>
+            </DockPanel>
+            <TextBlock Name="OutputHelp" Margin="0,12,0,0" TextWrapping="Wrap" Foreground="#C4C9DA" LineHeight="21"/>
+            <StackPanel Name="BrowserActions" Orientation="Horizontal" Margin="0,15,0,0">
+              <Button Name="CopyBrowser" Style="{StaticResource Strong}" Click="CopyLink" Content="{DynamicResource i.CopyLink}"/>
+              <Button Margin="10,0,0,0" Click="RotateLink" Content="{DynamicResource i.Rotate}"/>
+            </StackPanel>
+          </StackPanel>
+        </Border>
+        <TextBlock Style="{StaticResource Sub}" Text="{DynamicResource i.OutputPrivacy}" Margin="0,16,0,0" TextWrapping="Wrap" LineHeight="20"/>
+        <Button Style="{StaticResource Strong}" Click="PreviewClick" HorizontalAlignment="Left" Margin="0,19,0,0" Height="39">
+          <StackPanel Orientation="Horizontal">
+            <Path Stroke="White" StrokeThickness="1.4" StrokeLineJoin="Round" VerticalAlignment="Center"
+                  Data="M1,1 H17 V12 H1 Z M9,12 V16 M5,16 H13"/>
+            <TextBlock Margin="9,0,0,0" Text="{Binding Text, ElementName=PreviewLabel}"/>
+            <TextBlock Name="PreviewKey" Foreground="#E5E1FF" FontSize="12" Margin="15,0,0,0" Text="Ctrl + Shift + F7"/>
+          </StackPanel>
+        </Button>
+      </StackPanel>
+      <Border Grid.Column="1" Background="{StaticResource Line}" Width="1" Margin="0,5"/>
+      <StackPanel Grid.Column="2">
+        <Grid Height="32">
+          <CheckBox Name="TuneBox" Content="{DynamicResource i.FineTune}" FontSize="16" FontWeight="SemiBold" HorizontalAlignment="Left" Click="ToggleChanged"/>
+          <Button Style="{StaticResource Quiet}" Click="ResetOffsets" Content="{DynamicResource i.Zero}" Foreground="#BCB5FF" HorizontalAlignment="Right"/>
+        </Grid>
+        <local:Scene x:Name="FineScene" Height="226" Margin="0,12,0,12" ClipToBounds="True" Exact="True"/>
+        <Grid Name="Offsets">
+          <Grid.ColumnDefinitions><ColumnDefinition Width="88"/><ColumnDefinition/><ColumnDefinition Width="16"/><ColumnDefinition/></Grid.ColumnDefinitions>
+          <Grid.RowDefinitions><RowDefinition Height="51"/><RowDefinition Height="51"/></Grid.RowDefinitions>
+          <TextBlock Text="{DynamicResource i.VoiceCorner}"/>
+          <local:OffsetEditor Grid.Column="1" x:Name="VoiceXBox" AutomationProperties.Name="Voice X"/>
+          <local:OffsetEditor Grid.Column="3" x:Name="VoiceYBox" AutomationProperties.Name="Voice Y"/>
+          <TextBlock Grid.Row="1" Text="{DynamicResource i.ChatCorner}"/>
+          <local:OffsetEditor Grid.Row="1" Grid.Column="1" x:Name="ChatXBox" AutomationProperties.Name="Chat X"/>
+          <local:OffsetEditor Grid.Row="1" Grid.Column="3" x:Name="ChatYBox" AutomationProperties.Name="Chat Y"/>
+        </Grid>
+        <TextBlock Text="{DynamicResource i.OffsetHint}" Style="{StaticResource Sub}" TextWrapping="Wrap" LineHeight="20" Margin="0,8,0,0"/>
+        <TextBlock Name="CoordinateSize" Style="{StaticResource Sub}" Foreground="#B6AFFC" Margin="0,9,0,0"/>
+      </StackPanel>
+    </Grid>
+
+    <Grid Name="ConnectPage" Grid.Row="1" Margin="28,24" Visibility="Collapsed">
+      <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="26"/><ColumnDefinition/></Grid.ColumnDefinitions>
+      <StackPanel>
+        <TextBlock Text="TeamSpeak 6" Style="{StaticResource Section}" Height="40"/>
+        <Border Style="{StaticResource Box}" Margin="0,10,0,15">
+          <StackPanel>
+            <DockPanel>
+              <Button DockPanel.Dock="Right" Content="{DynamicResource i.OpenClient}" Click="LaunchClient"/>
+              <TextBlock Name="LinkTitle" FontWeight="SemiBold" FontSize="15"/>
+            </DockPanel>
+            <TextBlock Style="{StaticResource Sub}" Name="LinkInfo" Margin="0,10,0,12" LineHeight="20" TextWrapping="Wrap" MaxHeight="64"/>
+            <TextBlock Text="{DynamicResource i.ServerChoice}" Margin="0,2,0,9"/>
+            <ComboBox Name="ServerList" SelectionChanged="ServerChanged" AutomationProperties.Name="{DynamicResource i.ServerChoice}"/>
+            <Border Height="1" Background="{StaticResource Line}" Margin="0,17,0,15"/>
+            <TextBlock Text="{DynamicResource i.PortLabel}" Margin="0,0,0,10"/>
+            <DockPanel>
+              <Button Content="{DynamicResource i.Apply}" DockPanel.Dock="Right" Click="Reconnect" Margin="12,0,0,0"/>
+              <TextBox Name="Port" MaxLength="5" AutomationProperties.Name="{DynamicResource i.Port}"/>
+            </DockPanel>
+            <TextBlock Style="{StaticResource Sub}" Text="{DynamicResource i.PortHint}" Margin="0,10,0,0" TextWrapping="Wrap"/>
+          </StackPanel>
+        </Border>
+        <StackPanel Orientation="Horizontal">
+          <Button Content="{DynamicResource i.Reauth}" Click="AuthorizeAgain"/>
+          <TextBlock Style="{StaticResource Sub}" Text="{DynamicResource i.ReauthHint}" Margin="12,0,0,0"/>
+        </StackPanel>
+      </StackPanel>
+      <StackPanel Grid.Column="2">
+        <TextBlock Text="{DynamicResource i.Startup}" Style="{StaticResource Section}" Height="40"/>
+        <Border Style="{StaticResource Box}" Margin="0,10,0,15">
+          <StackPanel>
+            <CheckBox Name="StartupBox" Content="{DynamicResource i.Follow}" Click="StartupChanged"/>
+            <TextBlock Style="{StaticResource Sub}" TextWrapping="Wrap" LineHeight="20" Margin="0,6,0,0"
+                       Text="{DynamicResource i.FollowHint}"/>
+            <Border Height="1" Background="{StaticResource Line}" Margin="0,15"/>
+            <CheckBox Name="HotkeysBox" Content="{DynamicResource i.Hotkeys}" Click="ToggleChanged"/>
+            <TextBlock Style="{StaticResource Sub}" Name="HotkeyHint" TextWrapping="Wrap" Margin="0,6,0,0" LineHeight="20"/>
+          </StackPanel>
+        </Border>
+        <Border Style="{StaticResource Box}" Margin="0,0,0,15">
+          <StackPanel>
+            <TextBlock Text="{DynamicResource i.GameMode}" FontWeight="SemiBold" FontSize="14"/>
+            <TextBlock Style="{StaticResource Sub}" TextWrapping="Wrap" LineHeight="21" Margin="0,7,0,0"
+                       Text="{DynamicResource i.GameHint}"/>
+          </StackPanel>
+        </Border>
+        <Button Content="{DynamicResource i.Exit}" Click="QuitOverlay" HorizontalAlignment="Left"/>
+      </StackPanel>
+    </Grid>
+
+    <Border Grid.Row="2" Background="#171A25" BorderBrush="{StaticResource Line}" BorderThickness="0,1,0,0" Padding="28,0">
+      <Grid>
+        <StackPanel Name="Shortcuts" Orientation="Horizontal" VerticalAlignment="Center">
+          <TextBlock Text="Ctrl + Shift" Foreground="#C8C9DC" FontSize="12" FontWeight="SemiBold"/>
+          <Border Background="#272A39" CornerRadius="5" Padding="7,3" Margin="12,0,5,0" Height="24"><TextBlock Text="F8" Foreground="#D6D6ED" FontSize="12" FontWeight="SemiBold"/></Border><TextBlock Text="{DynamicResource i.Toggle}" Style="{StaticResource Sub}"/>
+        <Border Background="#272A39" CornerRadius="5" Padding="7,3" Margin="12,0,5,0" Height="24"><TextBlock Text="F9" Foreground="#D6D6ED" FontSize="12" FontWeight="SemiBold"/></Border><TextBlock Text="{DynamicResource i.Mode}" Style="{StaticResource Sub}"/>
+        <Border Background="#272A39" CornerRadius="5" Padding="7,3" Margin="12,0,5,0" Height="24"><TextBlock Text="F10" Foreground="#D6D6ED" FontSize="12" FontWeight="SemiBold"/></Border><TextBlock Text="{DynamicResource i.Review}" Style="{StaticResource Sub}"/>
+        <Border Background="#272A39" CornerRadius="5" Padding="7,3" Margin="12,0,5,0" Height="24"><TextBlock Text="F11" Foreground="#D6D6ED" FontSize="12" FontWeight="SemiBold"/></Border><TextBlock Text="{DynamicResource i.Settings}" Style="{StaticResource Sub}"/>
+        </StackPanel>
+        <TextBlock Name="KeysOff" Style="{StaticResource Sub}" Text="{DynamicResource i.HotkeysOff}" Visibility="Collapsed"/>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+          <TextBlock Name="Footer" MaxWidth="172" Style="{StaticResource Sub}" Text="{DynamicResource i.AutoSave}" Margin="0,0,16,0"/>
+          <ComboBox Name="LanguageList" Width="150" SelectionChanged="LanguageChanged" ToolTip="{DynamicResource i.Language}" AutomationProperties.Name="{DynamicResource i.Language}"/>
+        </StackPanel>
+      </Grid>
+    </Border>
+  </Grid>
+  </Viewbox>
+</Window>

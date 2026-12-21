@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Teamspeak6Overlay</title>
+<style>
+  html, body { margin:0; width:100%; height:100%; overflow:hidden; background:transparent; color:#bcc1d6; font:13px 'Segoe UI',sans-serif }
+  :root { color-scheme:dark }
+  body { display:grid; place-content:center }
+  #status { border:1px solid #30354b; border-radius:12px; background:#141729ed; padding:12px 16px }
+  #status::before { content:""; border-radius:50%; width:8px; height:8px; display:inline-block; background:#ffad81; margin-right:10px }
+  img { display:none; position:absolute; pointer-events:none; user-select:none }
+</style>
+<body>
+<div id="status">Teamspeak6Overlay</div>
+<img id="voice" alt=""><img id="chat" alt="">
+<script>
+"use strict";
+const statusBox = document.querySelector('#status');
+let last = "", key = location.hash.slice(1);
+function show(id, layer) {
+  const img = document.getElementById(id);
+  if (!layer) { img.style.display = "none"; img.removeAttribute("src"); return; }
+  img.style.left = layer.x + "px";
+  img.style.top = layer.y + "px";
+  img.src = "data:image/png;base64," + layer.png;
+  img.style.display = "block";
+}
+function render(data) { show("voice", data.voice); show("chat", data.chat); }
+async function poll() {
+  const cancel = new AbortController();
+  const timeout = setTimeout(() => cancel.abort(), 1800);
+  let delay = 180;
+  try {
+    const r = await fetch("/frame", { cache:"no-store", credentials:"omit", signal:cancel.signal,
+      headers:{"X-Overlay":key,"X-Last":last,"X-Viewport":innerWidth+"x"+innerHeight} });
+    if (!r.ok) throw Error();
+    if (r.status !== 204) render(await r.json());
+    last = r.headers.get("X-Frame-Id") || "";
+    statusBox.hidden = true;
+  } catch {
+    last = "";
+    render({});
+    statusBox.hidden = false;
+    delay = 1400;
+  } finally { clearTimeout(timeout); setTimeout(poll,delay); }
+}
+addEventListener("hashchange", () => location.reload());
+if (/^[a-f0-9]{48}$/i.test(key)) poll();
+</script>
+</body>
+</html>

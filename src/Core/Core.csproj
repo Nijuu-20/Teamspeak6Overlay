@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>Teamspeak6Overlay.Core</AssemblyName>
+    <RootNamespace>Teamspeak6Overlay.Core</RootNamespace>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Teamspeak6Overlay" />
+    <InternalsVisibleTo Include="Teamspeak6Overlay.Tests" />
+    <EmbeddedResource Include="Languages/*.json" LogicalName="Lang.%(Filename).json" WithCulture="false"/>
+    <EmbeddedResource Include="Overlay.html" LogicalName="Overlay.html"/>
+  </ItemGroup>
+</Project>

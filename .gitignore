@@ -1,0 +1,14 @@
+**/bin/
+**/obj/
+/artifacts/
+/dist/
+/.local/
+.vs/
+*.user
+*.key
+*.log
+*.pdb
+*.dmp
+settings.json
+last-error.txt
+*_wpftmp.csproj

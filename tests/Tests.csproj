@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>Teamspeak6Overlay.Tests</AssemblyName>
+    <OutputType>Exe</OutputType>
+    <ApplicationManifest>../src/Hud/app.manifest</ApplicationManifest>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>disable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../src/Hud/Teamspeak6Overlay.csproj"/>
+  </ItemGroup>
+</Project>

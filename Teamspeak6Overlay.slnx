@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="src/Core/Core.csproj" />
+  <Project Path="src/Hud/Teamspeak6Overlay.csproj" />
+  <Project Path="src/Watcher/Teamspeak6Overlay.Watcher.csproj" />
+  <Project Path="tests/Tests.csproj" />
+</Solution>
